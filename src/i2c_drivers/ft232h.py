@@ -1,3 +1,6 @@
+import time
+from typing import override
+
 from bitstring import BitArray
 from i2c_api import ExecResults, I2CLogger, I2CMaster, I2CMasterProvider, I2CTransaction
 from i2c_api.commands import Address, Data, P, Read, S, Sr, W
@@ -12,6 +15,14 @@ class I2CMasterFT232H(I2CMaster):
         self.driver = I2cController()
         self.driver.configure(url, frequency=100000)
         self.__speed = 100
+        self.__url = url
+
+    @override
+    def reset(self) -> None:
+        self.driver.close()
+        time.sleep(0.5)
+        self.driver = I2cController()
+        self.driver.configure(self.__url, frequency=100 * self.__speed)
 
     def display_name(self) -> str:
         return f"FTDI :: FT232H :: {self.port}"

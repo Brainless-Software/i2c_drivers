@@ -71,13 +71,19 @@ def i2cmaster_check(master: I2CMaster):
 def test_i2cdriver():
     with I2CMasterI2CDriver(logger=ALogger()) as master:
         i2cmaster_check(master)
+        master.reset()
+        i2cmaster_check(master)
 
 
 def test_mcp2221():
     with I2CMasterMCP2221(ALogger()) as master:
         i2cmaster_check(master)
+        master.reset()
+        i2cmaster_check(master)
 
 
 def test_ft232h():
     with I2CMasterFT232H(logger=ALogger()) as master:
+        i2cmaster_check(master)
+        master.reset()
         i2cmaster_check(master)

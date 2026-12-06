@@ -9,10 +9,10 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "bitstring >= 5.0.0, < 6.0.0",
-    "easymcp2221 >=1.8.4, <2.0.0",
-    "i2c-api>=0.22.0, < 2.0.0",
+    "i2c-api>=0.23.0, < 2.0.0",
     "i2cdriver >=1.0.6, < 2.0.0",
     "pyftdi>=0.57.2",
+    "easymcp2221",
 ]
 
 [build-system]
@@ -45,3 +45,6 @@ dev = [
     "mkdocs>=1.6.1",
     "mkdocs-material>=9.7.7",
 ]
+
+[tool.uv.sources]
+easymcp2221 = { git = "https://github.com/electronicayciencia/EasyMCP2221.git", rev = "7babffb025d9e006b2c448911b9bf9089b51cdb9" }

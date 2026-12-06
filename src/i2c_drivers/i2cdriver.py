@@ -23,6 +23,10 @@ class I2CMasterI2CDriver(I2CMaster):
         self.driver = I2CDriver(port, reset)
         self.__pullup_codes = ["disabled", "2.2K", "4.3K", "1.5K", "4.7K", "1.5K", "2.2K", "1.1K"]
 
+    @override
+    def reset(self) -> None:
+        self.driver.reset()
+
     def display_name(self) -> str:
         return f"Excamera :: I2CDriver :: {self.port}"
 

@@ -19,6 +19,11 @@ class I2CMasterMCP2221(I2CMaster):
         self.driver = EasyMCP2221.Device()
         self.__speed = 100
 
+    @override
+    def reset(self) -> None:
+        # delay between reset and new init is 1 second; default was not enough
+        self.driver.reset(wait=1.0)
+
     def display_name(self) -> str:
         return "Microchip :: MCP2221"
 
